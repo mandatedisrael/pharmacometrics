@@ -80,7 +80,7 @@ ggsave("output/figures/profiles_linear.png", p_linear, width = 7, height = 4.5, 
 # On a log scale, first-order elimination looks like a STRAIGHT line.
 # The slope of that line is related to the elimination rate.
 # log(0) is undefined, so we drop the zero concentrations (pre-dose) for this plot.
-p_log <- p_linear %+% filter(theoph, conc > 0) +  # same plot, but with zero concentrations removed
+p_log <- p_linear + filter(theoph, conc > 0) +    # same plot; "+ data" swaps in data without the zeros
   scale_y_log10() +                               # put the y-axis on a log scale
   labs(title = "Same profiles on a log scale (straight decline = first-order elimination)")  # new title
 

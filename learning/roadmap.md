@@ -6,9 +6,10 @@ in this folder. Tick a box when it's done.
 ## 01 · NCA of theophylline (PKNCA)
 - [x] Scripts moved into `models/01-theophylline-nca/`
 - [x] Study guide: `learning/01-theophylline-nca-guide.md`
-- [ ] Run the scripts in RStudio and commit `output/`
-- [ ] Every number in the guide checked against the code output
-- [ ] Visitor README: key results and main figure filled in
+- [x] Run the scripts and commit `output/`
+- [x] Every number in the guide checked against the code output
+- [x] Visitor README: key results and main figure filled in
+- [ ] Answer Q1–Q9 and write up `report.qmd`
 - **Data:** `Theoph` (built into R): 12 subjects, single oral dose
 - **Learn:** Cmax, Tmax, AUC (trapezoidal rule), λz and half-life, CL/F, Vz/F
 

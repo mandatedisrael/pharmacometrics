@@ -345,10 +345,11 @@ For each subject, take the first value of weight and dose (they're the
 same on every row for a subject) and count the samples with `n()`.
 
 ```r
-p_log <- p_linear %+% filter(theoph, conc > 0) + scale_y_log10()
+p_log <- p_linear + filter(theoph, conc > 0) + scale_y_log10()
 ```
 Reuses the first plot but swaps in data without zero concentrations
-(`%+%` replaces a plot's data), then puts the y-axis on a log scale.
+(adding a data frame to a plot with `+` replaces its data), then puts the
+y-axis on a log scale.
 Zeros are removed because log(0) is undefined.
 
 ### ✅ Checkpoint after running 01
@@ -500,6 +501,10 @@ For Subject 1:
 | Half-life | about 14.3 h |
 | AUCinf | about 215 mg·h/L |
 | CL/F | about 1.49 L/h |
+
+The Console rounds this table to 3 significant figures, so you'll see
+`149.`, `147.` and `215.`. To see more digits, run `View(by_hand)` or
+`print(by_hand$ByHand)`.
 
 Notice that linear AUC is slightly **larger** than lin-up/log-down, exactly as
 Part 3 predicted.

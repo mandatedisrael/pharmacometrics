@@ -23,21 +23,19 @@ weight help explain the differences?
 
 ## Key results
 
-Results will appear here after the first full run of the scripts.
-
-<!-- Draft results from an independent check. Confirm each against
-     output/tables/ after running the scripts, then un-comment.
+![Theophylline concentration–time profiles](output/figures/profiles_linear.png)
 
 - Peak concentrations ranged from 6.4 to 11.4 mg/L, reached at a median of 1.1 h
   (three subjects absorbed slowly and peaked at about 3.5 h).
 - Median terminal half-life was 7.9 h (6.3–14.3 h).
 - CL/F ranged from 1.5 to 3.9 L/h (CV about 24%), with no clear link to body
-  weight (r ≈ 0.17) across this narrow weight range.
+  weight (r = 0.17) across this narrow weight range.
 - For Subject 1, about 31% of AUCinf was extrapolated (above the usual 20% limit),
   so that subject's AUCinf and CL/F are less reliable.
+- Recalculating Subject 1 by hand reproduced PKNCA's AUClast (147.2 mg·h/L) and
+  half-life (14.3 h).
 
-![Theophylline concentration–time profiles](output/figures/profiles_linear.png)
--->
+Full tables: [`output/tables/`](output/tables/)
 
 ## How to run
 
