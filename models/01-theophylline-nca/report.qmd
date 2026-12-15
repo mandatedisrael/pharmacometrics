@@ -1,0 +1,104 @@
+---
+title: "Non-compartmental analysis of theophylline in 12 adults"
+author: "Your Name"
+date: today
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(tidyverse)
+library(knitr)
+
+subjects    <- read_csv("output/tables/subjects.csv",       show_col_types = FALSE)
+nca_wide    <- read_csv("output/tables/nca_by_subject.csv", show_col_types = FALSE)
+nca_summary <- read_csv("output/tables/nca_summary.csv",    show_col_types = FALSE)
+```
+
+## Objective
+
+To describe the pharmacokinetics of a single oral dose of theophylline in 12
+healthy adults using non-compartmental analysis (NCA), and to take a first
+look at whether body weight explains differences in clearance.
+
+## Data
+
+The `Theoph` dataset (built into R) contains `r nrow(subjects)` subjects who
+each received one oral dose of theophylline
+(`r round(min(subjects$DoseMgKg), 2)`–`r round(max(subjects$DoseMgKg), 2)` mg/kg;
+`r round(min(subjects$DoseMg))`–`r round(max(subjects$DoseMg))` mg in total).
+Plasma concentrations were measured `r unique(subjects$nSamples)` times over
+about 25 hours. Body weight ranged from `r min(subjects$Wt)` to
+`r max(subjects$Wt)` kg.
+
+```{r}
+#| label: tbl-subjects
+#| tbl-cap: "Subject characteristics"
+kable(subjects, digits = 2,
+      col.names = c("Subject", "Weight (kg)", "Dose (mg/kg)", "Dose (mg)", "Samples"))
+```
+
+## Exploratory plots
+
+![Concentration–time profiles, linear scale](output/figures/profiles_linear.png)
+
+![The same profiles on a log scale](output/figures/profiles_log.png)
+
+![Individual profiles](output/figures/profiles_by_subject.png)
+
+**Observations.** *Write 3–5 sentences here, using your answers to Q1–Q4 in
+the learning guide. For example: when do subjects peak? How much do peak
+concentrations differ? Does the decline look log-linear?*
+
+## Methods
+
+NCA was performed with the PKNCA R package. Cmax and Tmax were taken directly
+from the observed data. AUC was calculated with the linear-up/log-down
+trapezoidal method. The terminal elimination rate constant (λz) was estimated
+by log-linear regression on the terminal phase, with the points chosen
+automatically by best adjusted R². AUC was extrapolated to infinity as
+AUClast + Clast/λz, and apparent oral clearance as CL/F = Dose/AUCinf.
+
+## Results
+
+```{r}
+#| label: tbl-summary
+#| tbl-cap: "Summary of NCA parameters across 12 subjects"
+nca_summary |>
+  mutate(Parameter = recode(Parameter,
+    cmax       = "Cmax (mg/L)",
+    tmax       = "Tmax (h)",
+    auclast    = "AUClast (mg·h/L)",
+    aucinf.obs = "AUCinf (mg·h/L)",
+    half.life  = "Half-life (h)",
+    cl.obs     = "CL/F (L/h)")) |>
+  kable(digits = 2, col.names = c("Parameter", "Mean", "SD", "CV%", "Median", "Min", "Max"))
+```
+
+```{r}
+#| label: tbl-individual
+#| tbl-cap: "Individual NCA parameters"
+kable(nca_wide, digits = 2)
+```
+
+![Apparent clearance against body weight](output/figures/cl_vs_weight.png)
+
+**Interpretation.** *Write 3–5 sentences using your answers to Q5–Q7 in
+the learning guide. Which parameter varies most? Is half-life well estimated for
+everyone? Is there a relationship between clearance and weight?*
+
+## Verification
+
+Subject 1's parameters were recalculated by hand in `R/03_check_by_hand.R`.
+*Summarise here whether they matched PKNCA, and explain any small
+differences (Q8–Q9).*
+
+## Conclusion
+
+*Two or three sentences: what did you learn about theophylline PK in these
+subjects, and what would a population PK model (Project 3) add?*
